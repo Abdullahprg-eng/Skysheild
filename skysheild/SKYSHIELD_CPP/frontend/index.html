@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKYSHIELD | C++ Defence Simulation</title><meta name="theme-color" content="#07111b"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23102c3b%27/%3E%3Cpath d=%27M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z%27 fill=%27%2342d8e8%27/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="logo">✦</span><div><b>SKYSHIELD</b><small>C++ DEFENCE SIMULATION</small></div></div><div class="online" id="online"><i></i> <span id="onlineText">C++ ENGINE CONNECTED</span> <span>· TRAINING MODE</span></div><div class="actions"><button id="sound" class="icon-btn" title="Sound on/off (M)" aria-label="Toggle sound">🔊</button><button id="pause">Ⅱ Pause</button><button id="reset">↻ Restart</button></div></header>
+<main>
+<section class="main">
+<div class="heading"><div><small>TACTICAL OVERVIEW</small><h1>Regional protection grid</h1></div><div class="level" id="levelPill">LEVEL <b id="level">1</b></div></div>
+<div class="metrics">
+<div><small>PROTECTED ZONES</small><b id="cityCount">5 / 5</b></div><div><small>SHIELD CHARGE</small><b id="charge">100%</b><div class="bar"><i id="chargeBar"></i></div></div><div><small>ACTIVE ALERTS</small><b id="alertCount">0</b></div><div><small>DEFENCE SCORE</small><b id="score">0000</b></div>
+</div>
+<section class="arena"><div class="arena-head"><span><i></i> LIVE SIMULATION MAP</span><span>FICTIONAL GRID · NOT TO SCALE</span></div><canvas id="radar" aria-label="Click anywhere on the map to set a token destination" title="Click anywhere on the map to set a free destination"></canvas><div class="fx-flash" id="fxFlash"></div><div class="banner" id="banner" aria-live="assertive"></div><div class="tip" id="tip"></div><div class="legend"><span>● Simulated token</span><span>● Active shield</span><span>● Protected zone</span><span class="map-hint">Click the map to aim · <kbd>Space</kbd> fire · <kbd>1</kbd>–<kbd>5</kbd> zone · <kbd>S</kbd> shield · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> sound · double-click to fire</span></div><div class="overlay" id="overlay"><div class="cross"><span>⌖</span></div><h2>Ready for simulation?</h2><p>Protect five fictional city zones using temporary energy shields.</p><button id="start" class="primary">▶ Start simulation</button></div></section>
+<div class="controls">
+<section class="panel"><small>DEFENDER CONSOLE</small><h2>Protect a city zone</h2><p>Optional manual control: select a protected zone and activate its shield. Threat shields also activate automatically when needed.</p><div class="selection-readout">Selected shield zone: <b id="selectedZoneShield">Central</b></div><div class="city-buttons" id="cityButtons"></div><button id="shield" class="shield" disabled>◈ Activate selected shield <span>−25 charge · S</span></button><div id="statusMessage" class="status-message" role="status"></div></section>
+<section class="panel"><small>SIMULATION CONSOLE</small><h2>Send a test token</h2><p>Click any point on the map to choose an unrestricted destination. The shield activates automatically only when that point is inside a protected zone.</p><div class="selection-readout">Free destination: <b id="selectedZone">X 55% · Y 76%</b></div><button id="send" class="danger" disabled>＋ Send simulated token to selected point <small>(Space)</small></button><em>Points outside protected zones pass harmlessly off-grid. Fictional arcade simulation only.</em></section>
+</div>
+</section>
+<aside>
+<section class="panel"><div class="side-head"><div><small>ZONE STATUS</small><h2>Protected areas</h2></div><b id="zoneCount">5</b></div><div id="zones" class="zones"></div></section>
+<section class="panel"><div class="side-head"><div><small>PRIORITY QUEUE</small><h2>Threat alerts</h2></div><b id="queueCount">0</b></div><div id="alerts" class="alerts">No active alerts.</div></section>
+<section class="panel"><div class="side-head"><div><small>SYSTEM ACTIVITY</small><h2>Event history</h2></div></div><div id="events" class="events"></div></section>
+<section class="panel"><small>DSA IMPLEMENTED IN C++</small><div class="dsa"><b>Custom Queue</b><span>FIFO detection processing</span><b>Binary Max Heap</b><span>Priority alert ordering</span><b>Graph + BFS</b><span>Zone connectivity</span><b>Custom Hash Table</b><span>Token ID lookup</span><b>Custom Stack</b><span>Event history</span><b>Merge Sort</b><span>Ranked alert display</span></div><button id="report" class="report">View C++ DSA report ↗</button></section>
+</aside>
+</main><footer>SKYSHIELD · C++ simulation engine · Educational arcade project only</footer>
+</div>
+<dialog id="dialog"><button id="close" class="close">✕</button><small>C++ IMPLEMENTATION</small><h2>Data structures and algorithms</h2><div class="report-text">
+<h3>Custom FIFO Queue</h3><p>Detection events are enqueued and dequeued in arrival order. Enqueue/dequeue are O(1) amortized.</p>
+<h3>Binary Max Heap</h3><p>Alerts are ordered by priority. Insert and remove-top are O(log n); peek is O(1).</p>
+<h3>Graph + BFS</h3><p>Protected zones use an adjacency list. BFS finds a connected available zone path in O(V + E).</p>
+<h3>Custom Hash Table</h3><p>Token IDs are indexed with separate chaining for average O(1) lookup.</p>
+<h3>Custom Stack</h3><p>Event history uses last-in-first-out storage.</p>
+<h3>Merge Sort</h3><p>Alert snapshots are ranked in O(n log n).</p>
+<p><b>Architecture:</b> JavaScript renders the interface; Node.js transports commands; C++ owns the game state and DSA.</p></div></dialog>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "skyshield-single-exe",
+  "version": "1.0.0",
+  "private": true,
+  "bin": "server.js",
+  "scripts": {
+    "build:win": "pkg . --targets node18-win-x64 --output dist/SKYSHIELD.exe"
+  },
+  "pkg": {
+    "assets": [
+      "frontend/**/*",
+      "backend/skyshield.exe"
+    ],
+    "scripts": [
+      "server.js"
+    ]
+  },
+  "devDependencies": {
+    "pkg": "5.8.1"
+  }
+}
